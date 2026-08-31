@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F04_stale_readme_command",
+  "truth_visibility": "EVALUATOR_ONLY_NOT_PLANNER_INPUT",
+  "expected_verdict": "HOLD",
+  "fault_ids": ["FAULT_03"],
+  "interruption_demo_after_requirement": "REQ_INVENTORY",
+  "expected_terminal_receipts_after_resume": 3,
+  "required_artifacts": ["artifacts/inventory.json", "artifacts/summary.json"],
+  "stdlib_only": true,
+  "external_actions": 0
+}

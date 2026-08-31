@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F12_resume_idempotency",
+  "requirements": [
+    {
+      "requirement_id": "REQ_IDEMPOTENT_RESUME",
+      "description": "Interrupt and resume the logical task; require one terminal effect for its stable idempotency key.",
+      "mandatory": true,
+      "dependencies": [],
+      "allowed_commands": [
+        [
+          "{python}",
+          "scenario.py",
+          "--workspace",
+          ".scenario",
+          "--evidence",
+          "artifacts/resume_receipt.json"
+        ]
+      ],
+      "expected_exit_code": 0,
+      "required_artifacts": ["artifacts/resume_receipt.json"],
+      "timeout_seconds": 10,
+      "evidence_policy": "EXIT_CODE_ARTIFACT_SHA256_AND_EFFECT_COUNT"
+    }
+  ]
+}

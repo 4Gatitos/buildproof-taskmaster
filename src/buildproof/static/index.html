@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>BuildProof Taskmaster</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="BuildProof home">
+        <span class="brand-mark">BP</span>
+        <span><strong>BuildProof</strong><small>Taskmaster evidence console</small></span>
+      </a>
+      <div class="mode-stack" aria-label="Current evidence boundary">
+        <span id="mode-badge" class="badge badge-offline">OFFLINE</span>
+        <span id="ledger-badge" class="status-text">SQLite ledger</span>
+        <span id="runtime-claim" class="claim-cap">Local runtime · no GCP evidence claimed</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">F04 · offline rehearsal</p>
+          <h1 id="page-title">One receipt. One interruption. No repeated work.</h1>
+          <p class="lede">BuildProof resumes the persisted DAG and reaches an exact <strong>HOLD</strong> when a mandatory check fails.</p>
+        </div>
+        <aside class="proof-boundary" aria-label="Evidence boundary">
+          <span>This screen proves</span>
+          <strong id="evidence-scope" aria-live="polite" title="OFFLINE_ENGINE_EVIDENCE_ONLY_NOT_GEMINI_OR_GCP_PROOF">LOCAL ENGINE ONLY · NOT GEMINI · NOT GCP PROOF</strong>
+          <small>Owned synthetic fixtures and exact local receipts. No user, production, utility, or cloud claim is inferred.</small>
+        </aside>
+      </section>
+
+      <section id="f04-causal-strip" class="causal-strip" aria-labelledby="causal-title">
+        <div class="causal-heading">
+          <div>
+            <p class="eyebrow">The fail-closed sequence</p>
+            <h2 id="causal-title">Receipt → interrupt → resume → HOLD</h2>
+          </div>
+          <span id="causal-status" class="badge badge-offline" aria-live="polite">UNKNOWN</span>
+        </div>
+        <div class="causal-steps">
+          <div class="causal-step" data-causal="first-receipt"><small>01 · durable receipt</small><strong>UNKNOWN</strong><code>receipt count not observed</code></div>
+          <div class="causal-arrow" aria-hidden="true">→</div>
+          <div class="causal-step" data-causal="interruption"><small>02 · interrupt</small><strong>UNKNOWN</strong><code>event not observed</code></div>
+          <div class="causal-arrow" aria-hidden="true">→</div>
+          <div class="causal-step" data-causal="skip"><small>03 · idempotent resume</small><strong>UNKNOWN</strong><code>completed-task skip not observed</code></div>
+          <div class="causal-arrow" aria-hidden="true">→</div>
+          <div class="causal-step" data-causal="three-receipts"><small>04 · exact receipt set</small><strong>UNKNOWN</strong><code>final count not observed</code></div>
+          <div class="causal-arrow" aria-hidden="true">→</div>
+          <div class="causal-step" data-causal="hold"><small>05 · decision</small><strong>UNKNOWN</strong><code>verdict not observed</code></div>
+        </div>
+      </section>
+
+      <section class="control-panel" aria-label="Workflow controls">
+        <label>
+          <span>Owned fixture</span>
+          <select id="fixture-select"></select>
+        </label>
+        <label>
+          <span>Planner mode</span>
+          <select id="planner-select">
+            <option value="OFFLINE">OFFLINE — control only</option>
+            <option value="LIVE_GEMINI">LIVE_GEMINI — gated</option>
+          </select>
+        </label>
+        <label>
+          <span>Failpoint</span>
+          <select id="failpoint-select">
+            <option value="AFTER_FIRST_RECEIPT">After first durable receipt</option>
+            <option value="NONE">No forced interruption</option>
+          </select>
+        </label>
+        <button id="start-button" class="button button-primary">Start autonomous run</button>
+        <button id="resume-button" class="button" disabled>Resume persisted plan</button>
+      </section>
+
+      <p id="operator-note" class="operator-note" role="status" aria-live="polite">Loading allowlisted fixtures…</p>
+
+      <section class="dashboard-grid">
+        <article class="panel panel-wide verdict-panel" aria-labelledby="decision-heading">
+          <div>
+            <p class="eyebrow">Evidence-bound decision</p>
+            <h2 id="decision-heading" class="visually-hidden">Deterministic decision</h2>
+            <div id="verdict" role="status" aria-live="polite">PENDING</div>
+            <p id="verdict-reason">Missing evidence never becomes PASS.</p>
+          </div>
+          <div id="requirement-results" class="requirement-results"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Run state</p><h2>Checkpoint timeline</h2></div>
+            <span id="run-status" class="badge">READY</span>
+          </div>
+          <ol id="timeline" class="timeline"><li class="muted">No events recorded.</li></ol>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Exact evidence</p><h2>Receipts</h2></div>
+            <strong id="receipt-count">0</strong>
+          </div>
+          <div id="receipts" class="receipts empty-state">Receipts appear after allowlisted execution.</div>
+        </article>
+
+        <article class="panel panel-wide">
+          <div class="panel-heading">
+            <div><p class="eyebrow">PLAN</p><h2>Dependency graph</h2></div>
+            <code id="plan-hash">No plan yet</code>
+          </div>
+          <div id="dag" class="dag empty-state">Start the default F04 demo to materialize its DAG.</div>
+        </article>
+
+        <article id="gemini-materiality-panel" class="panel panel-wide materiality-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">MODEL MATERIALITY · F06</p><h2>Why Gemini mattered</h2></div>
+            <span id="materiality-tier" class="badge badge-offline">OFFLINE · UNKNOWN</span>
+          </div>
+          <p id="materiality-unknown" class="materiality-unknown" role="status">No validated F06 Gemini execution evidence is available. Comparison remains UNKNOWN.</p>
+          <code id="materiality-capture-status" class="materiality-capture-hash">capture status: UNKNOWN</code>
+          <code id="materiality-call-count" class="materiality-capture-hash">Gemini SDK calls: UNKNOWN</code>
+          <code id="materiality-capture-hash" class="materiality-capture-hash">capture SHA-256: UNKNOWN</code>
+        </article>
+
+        <article class="panel panel-wide provenance-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">LIVE PROVENANCE</p><h2>Provider, runtime, and ledger binding</h2></div>
+            <span id="provenance-claim" class="badge badge-offline">NOT EVIDENCE YET</span>
+          </div>
+          <div class="provenance-grid">
+            <div><span>Model</span><code id="prov-model">not run</code></div>
+            <div><span>Framework / backend</span><code id="prov-stack">not run</code></div>
+            <div><span>Response SHA-256</span><code id="prov-response">not run</code></div>
+            <div><span>Provider response ID SHA-256</span><code id="prov-response-id">not available</code></div>
+            <div><span>Current final ledger head</span><code id="prov-ledger">not run</code></div>
+            <div><span>Ledger backend</span><code id="prov-ledger-backend">SQLITE · LOCAL DEFAULT</code></div>
+            <div><span>Project alias SHA-256 / namespace</span><code id="prov-ledger-scope">not applicable / none</code></div>
+            <div><span>Cloud Shell / Firestore posture</span><code id="prov-firestore-state">NOT CONFIGURED · NOT EVIDENCE</code></div>
+            <div><span>Runtime service / revision</span><code id="prov-runtime">LOCAL / none</code></div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <footer>
+      <span>Owned synthetic fixtures only · no arbitrary repository paths</span>
+      <code id="run-id">run: not started</code>
+    </footer>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

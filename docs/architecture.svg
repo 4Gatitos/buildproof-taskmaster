@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">BuildProof fail-closed workflow architecture</title>
+  <desc id="desc">The observed F04 sequence commits a durable receipt, interrupts, resumes the persisted plan without repeating completed work, and returns HOLD. A separate Firestore run and two policy-rejected Gemini responses are kept distinct from the pending integrated zero-cost lane.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#8f9a94"/>
+    </marker>
+    <style>
+      .title{font:500 42px Georgia,Times New Roman,serif;fill:#f3f1e9}
+      .subtitle{font:400 17px Inter,Segoe UI,Arial,sans-serif;fill:#aab2ac}
+      .eyebrow{font:700 13px SFMono-Regular,Consolas,monospace;fill:#8fd3b5;letter-spacing:.8px}
+      .h{font:700 18px Inter,Segoe UI,Arial,sans-serif;fill:#f3f1e9}
+      .b{font:400 14px Inter,Segoe UI,Arial,sans-serif;fill:#c8cfca}
+      .small{font:500 12px Inter,Segoe UI,Arial,sans-serif;fill:#aab2ac}
+      .status{font:700 12px SFMono-Regular,Consolas,monospace;letter-spacing:.4px}
+      .card{fill:#1a201d;stroke:#3b4540;stroke-width:1.5}
+      .edge{stroke:#8f9a94;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .edge-observed{stroke:#8fd3b5;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      .edge-pending{stroke:#e3b76b;stroke-width:2;stroke-dasharray:7 7;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#101311"/>
+  <line x1="60" y1="128" x2="1540" y2="128" stroke="#343b37"/>
+
+  <text x="70" y="68" class="title">BuildProof — the receipt comes first</text>
+  <text x="70" y="101" class="subtitle">A bounded workflow may finish HOLD. Missing or contrary evidence never becomes PASS.</text>
+  <rect x="1242" y="48" width="288" height="38" rx="19" fill="#211e17" stroke="#e3b76b"/>
+  <text x="1386" y="72" text-anchor="middle" class="status" fill="#e3b76b">INTEGRATED LANE PENDING</text>
+
+  <text x="70" y="173" class="eyebrow">OBSERVED F04 SEQUENCE · LOCAL REHEARSAL</text>
+  <text x="70" y="203" class="subtitle">Offline deterministic planner; owned fixture; exact receipts. This row is not Gemini or GCP proof.</text>
+
+  <rect x="70" y="245" width="220" height="150" rx="12" class="card"/>
+  <text x="94" y="278" class="eyebrow">01 · PLAN</text>
+  <text x="94" y="310" class="h">Bounded DAG</text>
+  <text x="94" y="338" class="b">Deterministic policy</text>
+  <text x="94" y="363" class="b">Exact allowlist + paths</text>
+
+  <rect x="335" y="245" width="220" height="150" rx="12" class="card"/>
+  <text x="359" y="278" class="eyebrow">02 · RECEIPT</text>
+  <text x="359" y="310" class="h">Durable checkpoint</text>
+  <text x="359" y="338" class="b">Bounded executor</text>
+  <text x="359" y="363" class="b">Hashes committed first</text>
+
+  <rect x="600" y="245" width="220" height="150" rx="12" class="card"/>
+  <text x="624" y="278" class="eyebrow">03 · INTERRUPT</text>
+  <text x="624" y="310" class="h">Failpoint fires</text>
+  <text x="624" y="338" class="b">After first receipt</text>
+  <text x="624" y="363" class="b">Persisted plan remains</text>
+
+  <rect x="865" y="245" width="250" height="150" rx="12" class="card"/>
+  <text x="889" y="278" class="eyebrow">04 · RESUME</text>
+  <text x="889" y="310" class="h">Completed task skipped</text>
+  <text x="889" y="338" class="b">Workflow engine</text>
+  <text x="889" y="363" class="b">Same immutable run binding</text>
+
+  <rect x="1160" y="245" width="370" height="150" rx="12" fill="#241a19" stroke="#ed7c73" stroke-width="1.5"/>
+  <text x="1184" y="278" class="eyebrow">05 · DECIDE</text>
+  <text x="1184" y="320" class="h">PASS / HOLD / UNKNOWN</text>
+  <text x="1184" y="350" class="b">Observed failed requirement → HOLD</text>
+  <text x="1184" y="375" class="b">F04 observed: HOLD</text>
+
+  <path d="M290 320 L335 320" class="edge-observed"/>
+  <path d="M555 320 L600 320" class="edge-observed"/>
+  <path d="M820 320 L865 320" class="edge-observed"/>
+  <path d="M1115 320 L1160 320" class="edge-observed"/>
+
+  <rect x="70" y="430" width="1460" height="72" rx="12" fill="#151917" stroke="#3b4540"/>
+  <text x="94" y="458" class="eyebrow">EVIDENCE CORE</text>
+  <text x="94" y="483" class="b">Hash-chain ledger · task receipts · exact log and artifact hashes · checkpoint before failpoint · post-receipt idempotent resume</text>
+
+  <text x="70" y="558" class="eyebrow">PROVIDER BOUNDARY · KEEP THESE CLAIMS SEPARATE</text>
+
+  <rect x="70" y="590" width="330" height="190" rx="12" class="card"/>
+  <text x="94" y="626" class="h">Gemini 3.5 Flash</text>
+  <text x="94" y="655" class="b">Two real Gemini responses received</text>
+  <text x="94" y="680" class="small">Google GenAI SDK · no validated plan</text>
+  <rect x="94" y="711" width="188" height="30" rx="15" fill="#211e17" stroke="#e3b76b"/>
+  <text x="188" y="731" text-anchor="middle" class="status" fill="#e3b76b">POLICY REJECTED</text>
+
+  <rect x="455" y="590" width="330" height="190" rx="12" class="card"/>
+  <text x="479" y="626" class="h">Firestore ledger</text>
+  <text x="479" y="655" class="b">Real F04 write/read observed</text>
+  <text x="479" y="680" class="small">offline planner · Firebase Spark</text>
+  <rect x="479" y="711" width="242" height="30" rx="15" fill="#18231e" stroke="#8fd3b5"/>
+  <text x="600" y="731" text-anchor="middle" class="status" fill="#8fd3b5">PARTIAL OBSERVED</text>
+
+  <rect x="840" y="590" width="330" height="190" rx="12" class="card"/>
+  <text x="864" y="626" class="h">Private Cloud Shell UI</text>
+  <text x="864" y="655" class="b">Temporary Web Preview</text>
+  <text x="864" y="680" class="small">Not production hosting or stack proof</text>
+  <rect x="864" y="711" width="220" height="30" rx="15" fill="#211e17" stroke="#e3b76b"/>
+  <text x="974" y="731" text-anchor="middle" class="status" fill="#e3b76b">INTEGRATION PENDING</text>
+
+  <rect x="1225" y="590" width="305" height="190" rx="12" fill="#211e17" stroke="#e3b76b" stroke-width="1.5"/>
+  <text x="1249" y="626" class="h">ZERO_COST_ONLY gates</text>
+  <text x="1249" y="655" class="b">Same billing-disabled project</text>
+  <text x="1249" y="680" class="b">Before/after checks required</text>
+  <text x="1249" y="705" class="b">Integrated proof required</text>
+  <text x="1249" y="742" class="status" fill="#e3b76b">INTEGRATED PROOF · HOLD</text>
+
+  <path d="M400 685 L455 685" class="edge-pending"/>
+  <path d="M785 685 L840 685" class="edge-pending"/>
+  <path d="M1170 685 L1225 685" class="edge-pending"/>
+
+  <line x1="70" y1="827" x2="1530" y2="827" stroke="#343b37"/>
+  <text x="70" y="858" class="small">Observed partial Firestore evidence is not an integrated Gemini run. Local rehearsal is not GCP evidence.</text>
+  <text x="1530" y="858" text-anchor="end" class="small">Owned fixtures only · no arbitrary repository paths</text>
+</svg>

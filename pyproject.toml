@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "buildproof-taskmaster"
+version = "0.1.0"
+description = "Fail-closed agentic workflow for reproducible technical evidence."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "BuildProof entrant" }]
+dependencies = [
+  "google-genai>=1.73.1,<3",
+]
+
+[project.optional-dependencies]
+cloud = [
+  "google-cloud-firestore>=2.29,<3",
+  "fastapi>=0.141,<1",
+  "uvicorn[standard]>=0.52,<1",
+]
+test = [
+  "pytest>=9,<10",
+]
+
+[project.scripts]
+buildproof = "buildproof.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/buildproof"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

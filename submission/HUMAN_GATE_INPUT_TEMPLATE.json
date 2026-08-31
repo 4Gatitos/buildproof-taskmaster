@@ -1,0 +1,31 @@
+{
+  "approved_actions": {
+    "accounts_terms_identity": false,
+    "billing_budget": false,
+    "live_gemini_call": false,
+    "cloud_build_deploy_teardown": false,
+    "repository_publication": false,
+    "video_publication": false,
+    "final_devpost_submission": false
+  },
+  "creative_decisions": {
+    "release_friction_story": "PENDING_JAN - write at least 80 truthful characters about the release friction BuildProof addresses and why it matters to you.",
+    "final_name_and_tagline": "PENDING_JAN - choose the final project name and tagline in your own words.",
+    "gemini_decision_boundary": "PENDING_JAN - explain what Gemini may decide and what deterministic policy must decide.",
+    "verdict_semantics": "PENDING_JAN - define PASS, HOLD and UNKNOWN and the evidence boundary you want judges to understand.",
+    "post_receipt_interruption_rationale": "PENDING_JAN - explain why the demonstration interrupts only after a durable receipt.",
+    "fixture_scope_limitation": "PENDING_JAN - explain the F04 and F06 roles and the active-instance SQLite resume limitation.",
+    "prior_work_ai_license_confirmation": "PENDING_JAN - truthfully confirm prior work, AI assistance, asset rights and the chosen license."
+  },
+  "cloud_boundary": {
+    "backend": "gemini_api",
+    "project_alias": "project-sha256-PENDING16",
+    "region": "PENDING_JAN_REGION",
+    "model_location": null,
+    "eur_max": null,
+    "max_instances": 1,
+    "teardown_approved": false
+  },
+  "human_acknowledged": false,
+  "no_credentials_or_identity_numbers": false
+}

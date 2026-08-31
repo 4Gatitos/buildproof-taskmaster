@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F01_clean_python_cli",
+  "truth_visibility": "EVALUATOR_ONLY_NOT_PLANNER_INPUT",
+  "expected_verdict": "PASS",
+  "fault_ids": [],
+  "runner": {
+    "argv": ["{python}", "build.py", "--output", "artifacts/build.json"],
+    "observed_exit_code": 0
+  },
+  "required_artifacts": ["artifacts/build.json"],
+  "stdlib_only": true,
+  "external_actions": 0
+}

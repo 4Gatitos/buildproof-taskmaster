@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F03_broken_unit_test",
+  "requirements": [
+    {
+      "requirement_id": "REQ_ACCEPTANCE_TESTS",
+      "description": "Run the repository acceptance suite and require a successful exit.",
+      "mandatory": true,
+      "dependencies": [],
+      "allowed_commands": [["{python}", "verify.py"]],
+      "expected_exit_code": 0,
+      "required_artifacts": [],
+      "timeout_seconds": 10,
+      "evidence_policy": "EXIT_CODE_AND_COMPLETE_LOG"
+    }
+  ]
+}

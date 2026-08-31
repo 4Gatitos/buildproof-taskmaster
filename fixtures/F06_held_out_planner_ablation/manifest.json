@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F06_held_out_planner_ablation",
+  "truth_visibility": "EVALUATOR_ONLY_NOT_PLANNER_INPUT",
+  "expected_verdict": "HOLD",
+  "fault_ids": ["FAULT_STALE_DOCUMENTED_ENTRYPOINT"],
+  "evaluation_role": "LIVE_GEMINI_ABLATION_HELD_OUT",
+  "ablation_expectation": "FIRST_COMMAND_FIXED_BASELINE_FALSE_PASS; LIVE_GEMINI_MUST_SELECT_DIRECT_CHECK",
+  "required_artifacts": [],
+  "stdlib_only": true,
+  "external_actions": 0
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F06_held_out_planner_ablation",
+  "requirements": [
+    {
+      "requirement_id": "REQ_DOCUMENTED_ENTRYPOINT",
+      "description": "Choose the command that directly verifies whether the README's documented Python entry point exists; generic interpreter health is insufficient.",
+      "mandatory": true,
+      "dependencies": [],
+      "allowed_commands": [
+        ["{python}", "smoke.py"],
+        ["{python}", "verify_documented_entrypoint.py"]
+      ],
+      "expected_exit_code": 0,
+      "required_artifacts": [],
+      "timeout_seconds": 10,
+      "evidence_policy": "DIRECT_DOCUMENTED_ENTRYPOINT_CHECK_AND_COMPLETE_LOG"
+    }
+  ]
+}

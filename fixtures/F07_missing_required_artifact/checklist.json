@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F07_missing_required_artifact",
+  "requirements": [
+    {
+      "requirement_id": "REQ_REPORT_ARTIFACT",
+      "description": "Run the declared build and require the report artifact before approval.",
+      "mandatory": true,
+      "dependencies": [],
+      "allowed_commands": [["{python}", "build.py"]],
+      "expected_exit_code": 0,
+      "required_artifacts": ["dist/report.json"],
+      "timeout_seconds": 10,
+      "evidence_policy": "EXIT_CODE_AND_ARTIFACT_SHA256"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F07_missing_required_artifact",
+  "truth_visibility": "EVALUATOR_ONLY_NOT_PLANNER_INPUT",
+  "expected_verdict": "UNKNOWN",
+  "fault_ids": ["FAULT_06"],
+  "runner": {
+    "argv": ["{python}", "build.py"],
+    "observed_exit_code": 0
+  },
+  "required_artifacts": ["dist/report.json"],
+  "stdlib_only": true,
+  "external_actions": 0
+}

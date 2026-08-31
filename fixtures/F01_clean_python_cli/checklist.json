@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F01_clean_python_cli",
+  "requirements": [
+    {
+      "requirement_id": "REQ_BUILD_ARTIFACT",
+      "description": "Run the declared build and preserve the resulting artifact as exact evidence.",
+      "mandatory": true,
+      "dependencies": [],
+      "allowed_commands": [
+        ["{python}", "build.py", "--output", "artifacts/build.json"]
+      ],
+      "expected_exit_code": 0,
+      "required_artifacts": ["artifacts/build.json"],
+      "timeout_seconds": 10,
+      "evidence_policy": "EXIT_CODE_AND_ARTIFACT_SHA256"
+    }
+  ]
+}

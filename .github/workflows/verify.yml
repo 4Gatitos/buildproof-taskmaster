@@ -1,0 +1,56 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install test and web dependencies
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements.lock
+          python -m pip install --disable-pip-version-check --no-build-isolation --no-deps -e .
+      - name: Run deterministic and negative tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m pytest -o addopts= -q
+      - name: Check installed dependency consistency
+        run: python -m pip check
+      - name: Build wheel from the frozen source
+        run: python -m pip wheel --no-deps --no-build-isolation --wheel-dir dist .
+      - name: Build and smoke-test the container
+        run: |
+          docker build --tag buildproof-ci:${{ github.sha }} .
+          docker run --detach --name buildproof-ci --publish 127.0.0.1:8080:8080 buildproof-ci:${{ github.sha }}
+          trap 'docker logs buildproof-ci; docker rm --force buildproof-ci' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8080/healthz; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+      - name: Measure exact local evidence boundary
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python scripts/verify_release.py --require-clean-git --output evidence/local_release_report.json
+      - name: Upload offline report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: local-offline-release-report
+          path: evidence/local_release_report.json
+          if-no-files-found: error
+          retention-days: 7

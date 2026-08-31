@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F03_broken_unit_test",
+  "truth_visibility": "EVALUATOR_ONLY_NOT_PLANNER_INPUT",
+  "expected_verdict": "HOLD",
+  "fault_ids": ["FAULT_02"],
+  "runner": {
+    "argv": ["{python}", "verify.py"],
+    "observed_exit_code": 1
+  },
+  "required_artifacts": [],
+  "stdlib_only": true,
+  "external_actions": 0
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F12_resume_idempotency",
+  "truth_visibility": "EVALUATOR_ONLY_NOT_PLANNER_INPUT",
+  "expected_verdict": "HOLD",
+  "fault_ids": ["FAULT_11", "FAULT_12"],
+  "runner": {
+    "argv": [
+      "{python}",
+      "scenario.py",
+      "--workspace",
+      ".scenario",
+      "--evidence",
+      "artifacts/resume_receipt.json"
+    ],
+    "observed_exit_code": 1
+  },
+  "required_artifacts": ["artifacts/resume_receipt.json"],
+  "stdlib_only": true,
+  "external_actions": 0
+}

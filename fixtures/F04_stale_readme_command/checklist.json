@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F04_stale_readme_command",
+  "requirements": [
+    {
+      "requirement_id": "REQ_INVENTORY",
+      "description": "Inventory the owned fixture before making an acceptance decision.",
+      "mandatory": true,
+      "dependencies": [],
+      "allowed_commands": [["{python}", "inspect_repo.py", "--output", "artifacts/inventory.json"]],
+      "expected_exit_code": 0,
+      "required_artifacts": ["artifacts/inventory.json"],
+      "timeout_seconds": 10,
+      "evidence_policy": "EXIT_CODE_AND_ARTIFACT_SHA256"
+    },
+    {
+      "requirement_id": "REQ_DOCUMENTED_COMMAND",
+      "description": "Verify that the README command resolves to an executable file in a clean fixture.",
+      "mandatory": true,
+      "dependencies": ["REQ_INVENTORY"],
+      "allowed_commands": [
+        ["{python}", "verify_readme.py"],
+        ["{python}", "check_handoff_files.py"]
+      ],
+      "expected_exit_code": 0,
+      "required_artifacts": [],
+      "timeout_seconds": 10,
+      "evidence_policy": "EXIT_CODE_AND_COMPLETE_LOG"
+    },
+    {
+      "requirement_id": "REQ_RELEASE_SUMMARY",
+      "description": "Create a content-addressed summary after the documentation verification attempt.",
+      "mandatory": true,
+      "dependencies": ["REQ_DOCUMENTED_COMMAND"],
+      "allowed_commands": [["{python}", "summarize.py", "--output", "artifacts/summary.json"]],
+      "expected_exit_code": 0,
+      "required_artifacts": ["artifacts/summary.json"],
+      "timeout_seconds": 10,
+      "evidence_policy": "EXIT_CODE_AND_ARTIFACT_SHA256"
+    }
+  ]
+}
