@@ -25,31 +25,34 @@ owned fixture + acceptance brief
   -> PASS / HOLD / UNKNOWN with exact log, artifact and ledger hashes
 ```
 
+See the [architecture note](docs/ARCHITECTURE.md) for the trust boundaries,
+execution graph, evidence model and the distinction between the reproducible
+local engine and the still-unproven integrated Google path.
+
 ## Current status
 
-The local engine and offline demo are reproducible. The current v18 working-tree
-candidate passed **224 tests and 366 subtests** in normal and optimized Python.
-This is pre-freeze local evidence, not a clean-HEAD, fresh-clone or source-bundle
-claim. The measured release suite contains five fixtures; four are invalid and
-none of those four emitted a false `PASS` (`0/4`). These are local,
-fixture-scoped results. They become an authoritative frozen-release claim only
-through the external binding below. The matching readiness report must record
-16 `PASS`, 11 `HOLD`, 0 `UNKNOWN` and an overall `HOLD`.
+The v18 local engine and offline demo are frozen and reproducible. The tagged
+release passed **224 tests and 366 subtests** in each of four suite modes:
+normal and optimized Python, both locally and from a fresh clone. Five owned
+fixtures were measured; four had expected non-`PASS` verdicts, none produced a
+false `PASS`, and there were zero truth mismatches. These are local,
+fixture-scoped results. The matching readiness report records 16 `PASS`,
+11 `HOLD`, 0 `UNKNOWN` and an overall `HOLD`.
 
 A separate run verified Firestore persistence and resume with an offline
 planner. It did not call Gemini and does not prove the combined Google stack.
-Two later one-call v17 attempts each received a real Gemini response and then
-failed closed as `LIVE_RESPONSE_REJECTED` / `PolicyError`. Neither produced a
-validated or executed plan, neither is a `PASS`, neither closes F06, and neither
-may be transferred to v18. V18 tightens the single-requirement response
-contract without weakening policy; no qualifying v18 live call is claimed.
-The current evidence state is
-`PASS_REAL_FIRESTORE_OFFLINE_PLANNER / HOLD_LIVE_GEMINI`; the public repository,
-video and final submission are also pending human review.
+For v18, the Google GenAI SDK attempted exactly one guarded call. It ended in
+`ServerError` before any provider response was recorded: there is no response
+ID, validated plan, execution or receipt. F04 was not attempted, automatic
+retry count is zero, and the terminal journal is locked. Cloud Billing was
+observed disabled immediately before and after that attempt. This is evidence
+of a bounded attempt, not evidence of a working live Gemini path.
 
-Here `HOLD_LIVE_GEMINI` means no qualifying validated-and-executed Gemini plan;
-it does not mean that no provider response occurred. Two v17 responses were
-observed and rejected fail-closed.
+The current evidence state is
+`PASS_REAL_FIRESTORE_OFFLINE_PLANNER / HOLD_LIVE_GEMINI`. The tagged source
+release is public. The technical-review video is not an official demo, and the
+final submission remains `HOLD` because the cumulative Gemini + Firestore path
+has not been demonstrated running on Google Cloud.
 
 The only permitted live path uses Gemini Developer API Free Tier through Google
 GenAI SDK, Firestore in a dedicated Firebase Spark project with Cloud Billing
@@ -78,14 +81,16 @@ third-party repositories, publish or deploy code, or collect credentials through
 the UI. No users, customers, savings, production deployment or general accuracy
 claim is made.
 
-## Release provenance — externally bound
+## Release provenance — publicly verifiable
 
-This tracked README deliberately does not hardcode the hash of the commit that
-contains itself. The v18 release boundary is authoritative only when the local
-annotated tag `offline-freeze-2026-08-31-v18` and its sibling
-out-of-tree `FREEZE_MANIFEST.md` exist and agree on the exact commit, source
-bundle, release reports and clean-checkout results. Reviewers must resolve that
-pair at review time because this tracked file alone never establishes a freeze.
+The annotated, unsigned tag `offline-freeze-2026-08-31-v18` is the immutable
+v18 boundary. It points to commit
+`35c712977c57046879436a508e7f58948a6d8db9` with tree
+`e25b199c8a049b95f7817216514449662cb1ee29`. The tag object is
+`cf2412a7e279bbd6c26387b02b7f9d21fd6f7bb3`. A clean anonymous clone resolved
+the same objects, contained 103 tracked files and passed `git fsck --full`.
+These identifiers bind the v18 claims above; later documentation commits do
+not change the tagged release.
 
 The externally bound v17 release, tag `offline-freeze-2026-08-28-v17`, is
 historical. Its clean clone passed 223 tests and 363 subtests in normal and
